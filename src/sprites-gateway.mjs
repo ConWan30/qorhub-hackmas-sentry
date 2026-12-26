@@ -131,7 +131,7 @@ export class SpritesGitHubGateway {
     });
 
     if (!resp.ok) {
-      const msg = parsed?.message || `Sprites gateway returned HTTP ${resp.status}`;
+      const msg = parsed?.message || parsed?.error || `Sprites gateway returned HTTP ${resp.status}`;
       const err = new Error(`GitHub via Sprites Gateway (${method} ${cleanPath}): ${msg}`);
       err.status = resp.status;
       err.payload = parsed;

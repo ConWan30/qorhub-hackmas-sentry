@@ -1,52 +1,58 @@
 #!/usr/bin/env bash
-# One-command deployment for QorHub Receipt Sentry on a Fly.io Sprite.
+# One-command deployment for QorHub Receipt Sentry on a Fly.io Sprite (Sprites 2).
 # Prerequisites:
-#   1. Authenticated Fly CLI (fly auth login)
-#   2. A GitHub Sprites Connector created in Fly.io (pass its connection ID as GITHUB_CONNECTION_ID)
+#   1. Authenticated Sprites CLI (sprite login)
+#   2. A GitHub Sprites Connector created in Fly.io with access policy allowing this Sprite
+#      (pass its connection ID as GITHUB_CONNECTION_ID)
 #
 # Usage:
-#   SPRITE_NAME=qorhub-sentry GITHUB_CONNECTION_ID=conn_xxx WATCH_REPO=ConWan30/qorhub ./deploy/setup-sprite.sh
+#   SPRITE_ORG=contravious-battle SPRITE_NAME=qorhub-receipt-sentry \
+#   GITHUB_CONNECTION_ID=C02yXRR93wWJAVyl0tz9gA ./deploy/setup-sprite.sh
 
 set -euo pipefail
 
-SPRITE_NAME="${SPRITE_NAME:-qorhub-sentry}"
+SPRITE_ORG="${SPRITE_ORG:-contravious-battle}"
+SPRITE_NAME="${SPRITE_NAME:-qorhub-receipt-sentry}"
 REPO_URL="${REPO_URL:-https://github.com/ConWan30/qorhub-hackmas-sentry.git}"
 SPRITES_GATEWAY_BASE="${SPRITES_GATEWAY_BASE:-http://sprite.internal}"
 GITHUB_CONNECTION_ID="${GITHUB_CONNECTION_ID:-}"
-WATCH_REPO="${WATCH_REPO:-}"
+WATCH_REPO="${WATCH_REPO:-ConWan30/qorhub-hackmas-sentry}"
 PATROL_INTERVAL_MS="${PATROL_INTERVAL_MS:-300000}"
 
-echo "==> Creating or reusing Fly.io Sprite: ${SPRITE_NAME}"
-fly sprites create "${SPRITE_NAME}" || true
+echo "==> Creating or reusing Fly.io Sprite: ${SPRITE_NAME} (org: ${SPRITE_ORG})"
+sprite create -o "${SPRITE_ORG}" "${SPRITE_NAME}" || true
+sprite config update -o "${SPRITE_ORG}" -s "${SPRITE_NAME}" --url-auth public
 
-echo "==> Installing and starting QorHub Receipt Sentry inside Sprite"
-fly sprites exec "${SPRITE_NAME}" -- bash -lc "
+echo "==> Deploying QorHub Receipt Sentry inside Sprite"
+sprite exec --no-stdin -o "${SPRITE_ORG}" -s "${SPRITE_NAME}" -- bash -lc "
   set -euo pipefail
-  sudo mkdir -p /opt /data
-  sudo chown -R \$(id -u):\$(id -g) /data
-  if [ ! -d /opt/qorhub-hackmas-sentry ]; then
-    sudo git clone '${REPO_URL}' /opt/qorhub-hackmas-sentry
+  sudo mkdir -p /app /data
+  sudo chown -R \$(id -u):\$(id -g) /app /data
+  if [ ! -d /app/qorhub-hackmas-sentry ]; then
+    git clone '${REPO_URL}' /app/qorhub-hackmas-sentry
   else
-    sudo git -C /opt/qorhub-hackmas-sentry pull --ff-only
+    git -C /app/qorhub-hackmas-sentry pull --ff-only
   fi
 
-  cat <<'EOF' | sudo tee /etc/qorhub-sentry.env >/dev/null
-PORT=8080
-HOST=0.0.0.0
-LEDGER_PATH=/data/sentry-ledger.jsonl
-SPRITES_GATEWAY_BASE=${SPRITES_GATEWAY_BASE}
-GITHUB_CONNECTION_ID=${GITHUB_CONNECTION_ID}
-WATCH_REPO=${WATCH_REPO}
-PATROL_INTERVAL_MS=${PATROL_INTERVAL_MS}
-EOF
-
-  sudo cp /opt/qorhub-hackmas-sentry/deploy/systemd/qorhub-sentry.service /etc/systemd/system/qorhub-sentry.service
-  sudo systemctl daemon-reload
-  sudo systemctl enable --now qorhub-sentry.service
-  sudo systemctl status qorhub-sentry.service --no-pager | head -n 20
+  NODE_BIN=\$(which node)
+  sprite-env services delete qorhub-sentry >/dev/null 2>&1 || true
+  sprite-env services create qorhub-sentry \
+    --cmd \"$NODE_BIN\" \
+    --args /app/qorhub-hackmas-sentry/src/server.mjs \
+    --dir /app/qorhub-hackmas-sentry \
+    --http-port 8080 \
+    --env PORT=8080 \
+    --env HOST=0.0.0.0 \
+    --env LEDGER_PATH=/data/sentry-ledger.jsonl \
+    --env SPRITES_GATEWAY_BASE='${SPRITES_GATEWAY_BASE}' \
+    --env GITHUB_CONNECTION_ID='${GITHUB_CONNECTION_ID}' \
+    --env DEMO_MODE=0 \
+    --env WATCH_REPO='${WATCH_REPO}' \
+    --env PATROL_INTERVAL_MS='${PATROL_INTERVAL_MS}'
+  sprite-env services start qorhub-sentry || true
 "
 
 echo "==> Running local health check inside Sprite"
-fly sprites exec "${SPRITE_NAME}" -- curl -fsS http://127.0.0.1:8080/healthz
+sprite exec --no-stdin -o "${SPRITE_ORG}" -s "${SPRITE_NAME}" -- curl -fsS http://127.0.0.1:8080/healthz
 echo ""
-echo "==> Done. Open your Sprite URL on port 8080 (https://${SPRITE_NAME}.sprites.app)."
+sprite info -o "${SPRITE_ORG}" -s "${SPRITE_NAME}"

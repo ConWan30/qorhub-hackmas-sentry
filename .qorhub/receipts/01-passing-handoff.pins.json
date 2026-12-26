@@ -1,0 +1,60 @@
+{
+  "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tree_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "policy_json": {
+    "high_risk_path_globs": [
+      ".github/workflows/**",
+      ".qorhub/**"
+    ],
+    "required_roles": [
+      "BUILDER",
+      "WITNESS",
+      "REVIEWER",
+      "MERGE_AUTHORITY"
+    ],
+    "schema": "qor.sod_policy.v1",
+    "seats": [
+      {
+        "controller_did": "did:webvh:qor:builder",
+        "role": "BUILDER",
+        "root_controllers": [
+          {
+            "id": "did:kel:builder",
+            "kind": "KERI_KEL"
+          }
+        ]
+      },
+      {
+        "controller_did": "did:webvh:qor:witness",
+        "role": "WITNESS",
+        "root_controllers": [
+          {
+            "id": "did:kel:witness",
+            "kind": "KERI_KEL"
+          }
+        ]
+      },
+      {
+        "controller_did": "did:webvh:qor:reviewer",
+        "role": "REVIEWER",
+        "root_controllers": [
+          {
+            "id": "did:kel:reviewer",
+            "kind": "KERI_KEL"
+          }
+        ]
+      },
+      {
+        "controller_did": "did:webvh:qor:merge",
+        "role": "MERGE_AUTHORITY",
+        "root_controllers": [
+          {
+            "id": "did:kel:merge",
+            "kind": "KERI_KEL"
+          }
+        ]
+      }
+    ],
+    "version": "1.0"
+  }
+}
