@@ -1,0 +1,26 @@
+{
+  "name": "qorhub-hackmas-sentry",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Personal zero-secret autonomous agent on Fly.io Sprites that checks post-quantum qor.bundle.v2 handoff receipts fail-closed through the Sprites GitHub Connector.",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "demo": "DEMO_MODE=1 node src/server.mjs",
+    "test": "node test/sentry.test.mjs"
+  },
+  "keywords": [
+    "fly-io",
+    "sprites",
+    "hackmas",
+    "qorhub",
+    "ml-dsa-65",
+    "ed25519",
+    "post-quantum",
+    "agent"
+  ]
+}

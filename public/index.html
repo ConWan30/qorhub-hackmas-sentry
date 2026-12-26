@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QorHub Receipt Sentry — Fly.io Sprites Zero-Secret Agent</title>
+  <link rel="icon" href="/qorhub-logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-lockup" href="#top">
+        <img class="brand-logo" src="/qorhub-logo.svg" alt="QorHub" />
+        <span class="brand-title">QorHub Receipt Sentry</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Fly.io Sprites Agent</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#workbench">Workbench</a>
+        <a href="#scanner">Repo Scanner</a>
+        <a href="#ledger">Durable Ledger</a>
+      </nav>
+      <div id="topbar-zs-pill" class="status-pill" title="Zero-Secret Sprite boundary audit">
+        <span class="status-dot"></span>
+        <span id="topbar-zs-text">0 GitHub Tokens in VM</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="pipeline" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Fly.io Hack-mas 2026 &middot; Hardware-Isolated Sprite</div>
+          <h1>Zero-secret receipt sentry for post-quantum handoffs.</h1>
+          <p class="hero-lead">
+            A personal autonomous agent running inside a Fly.io Sprite. Every GitHub API call routes through
+            the Sprites Connector gateway so no GitHub token ever enters the VM, while QorHub's Rust-to-Wasm
+            ML-DSA-65 + Ed25519 kernel checks <code>qor.bundle.v2</code> receipts fail-closed and writes an
+            append-only ledger to durable Sprite disk.
+          </p>
+          <div class="hero-actions">
+            <button id="hero-scan-btn" class="btn btn-primary" type="button">Scan Repo via Sprites Gateway</button>
+            <button id="hero-conf-btn" class="btn btn-secondary" type="button">Run 34-Vector Conformance</button>
+          </div>
+          <div class="spec-strip">
+            <div class="spec-item">
+              <span class="spec-label">Cryptographic Kernel</span>
+              <span class="spec-val">ML-DSA-65 + Ed25519 Wasm</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Credential Boundary</span>
+              <span class="spec-val">0 GitHub Secrets in VM</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Persistence</span>
+              <span class="spec-val">Chained JSONL on Disk</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-card" aria-label="Zero-Secret Pipeline Instrument">
+          <div class="studio-header">
+            <span class="studio-title">Zero-Secret Execution Pipeline</span>
+            <span id="gateway-mode-badge" class="studio-badge">Checking gateway...</span>
+          </div>
+          <div class="pipeline-stage">
+            <svg class="pipeline-svg" viewBox="0 0 600 205" role="img" aria-label="Sprites Gateway to Rust Wasm Kernel to Durable Ledger">
+              <defs>
+                <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#4334b8" />
+                </marker>
+              </defs>
+
+              <!-- Curved Bezier Rails -->
+              <path id="rail-1" class="pipe-rail" d="M 178 96 C 200 96, 200 96, 218 96" marker-end="url(#arrow-ink)" />
+              <path id="rail-2" class="pipe-rail" d="M 382 96 C 404 96, 404 96, 422 96" marker-end="url(#arrow-ink)" />
+
+              <!-- Traveling Pulses -->
+              <circle id="pulse-1" class="pipe-pulse" r="4.5" fill="#4334b8">
+                <animateMotion dur="0.9s" repeatCount="indefinite" path="M 178 96 C 200 96, 200 96, 218 96" />
+              </circle>
+              <circle id="pulse-2" class="pipe-pulse" r="4.5" fill="#0d6a4c">
+                <animateMotion dur="0.9s" repeatCount="indefinite" path="M 382 96 C 404 96, 404 96, 422 96" />
+              </circle>
+
+              <!-- Node 1: Sprites Connector Gateway -->
+              <g>
+                <rect id="node-gateway" class="node-box" x="14" y="34" width="164" height="124" rx="14" />
+                <text x="28" y="60" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#4334b8">01 · GATEWAY</text>
+                <text x="28" y="83" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700" fill="#14182e">Sprites Connector</text>
+                <text x="28" y="103" font-family="ui-monospace, monospace" font-size="10" fill="#5a6076">sprite.internal/v1/</text>
+                <text x="28" y="118" font-family="ui-monospace, monospace" font-size="10" fill="#5a6076">gateway/github/...</text>
+                <text x="28" y="143" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0d6a4c">OAuth outside VM</text>
+              </g>
+
+              <!-- Node 2: Rust/Wasm Kernel -->
+              <g>
+                <rect id="node-kernel" class="node-box" x="218" y="34" width="164" height="124" rx="14" />
+                <text x="232" y="60" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#4334b8">02 · KERNEL</text>
+                <text x="232" y="83" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700" fill="#14182e">Rust / Wasm Core</text>
+                <text x="232" y="103" font-family="ui-monospace, monospace" font-size="10" fill="#5a6076">ML-DSA-65 + Ed25519</text>
+                <text x="232" y="118" font-family="ui-monospace, monospace" font-size="10" fill="#5a6076">SoD + Dual Pin Gate</text>
+                <text x="232" y="143" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#4334b8">Fail-closed check</text>
+              </g>
+
+              <!-- Node 3: Durable Sprite Ledger -->
+              <g>
+                <rect id="node-ledger" class="node-box" x="422" y="34" width="164" height="124" rx="14" />
+                <text x="436" y="60" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#4334b8">03 · DISK</text>
+                <text x="436" y="83" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700" fill="#14182e">Durable Ledger</text>
+                <text x="436" y="103" font-family="ui-monospace, monospace" font-size="10" fill="#5a6076">sentry-ledger.jsonl</text>
+                <text x="436" y="118" font-family="ui-monospace, monospace" font-size="10" fill="#5a6076">SHA-256 hash chain</text>
+                <text x="436" y="143" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0d6a4c">Survives Sprite sleep</text>
+              </g>
+            </svg>
+          </div>
+          <div class="zero-secret-bar">
+            <div class="zs-cell">
+              <div class="zs-k">Zero-Secret Audit</div>
+              <div id="zs-env-val" class="zs-v is-pass">0 tokens / 0 env vars</div>
+            </div>
+            <div class="zs-cell">
+              <div class="zs-k">Wasm Kernel SHA-256</div>
+              <div id="zs-wasm-val" class="zs-v">loading...</div>
+            </div>
+            <div class="zs-cell">
+              <div class="zs-k">Gateway Base</div>
+              <div id="zs-gateway-val" class="zs-v">http://sprite.internal/...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: WORKBENCH -->
+    <section id="workbench" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-num">01 &middot; Instant Cryptographic Workbench</div>
+            <h2>Fail-closed <code>qor.bundle.v2</code> checks in local WebAssembly</h2>
+            <p class="section-desc">
+              Trigger any of the four canonical scenarios directly against the Sprite's SHA-256-pinned
+              Rust-to-Wasm kernel, or paste your own bundle and caller pins. Every check appends to the durable ledger.
+            </p>
+          </div>
+        </div>
+
+        <div class="scenario-grid">
+          <button class="scenario-card is-selected" data-scenario="pass" type="button">
+            <div class="sc-top">
+              <span class="sc-num">01</span>
+              <span class="pill pill-pass">PASS</span>
+            </div>
+            <div class="sc-title">Passing Receipt</div>
+            <div class="sc-desc">Disjoint KEL roots, matching dual pins, valid ML-DSA-65 + Ed25519 seals.</div>
+          </button>
+
+          <button class="scenario-card" data-scenario="mutated_head" type="button">
+            <div class="sc-top">
+              <span class="sc-num">02</span>
+              <span class="pill pill-fail">FAIL</span>
+            </div>
+            <div class="sc-title">Mutated Head SHA</div>
+            <div class="sc-desc">Caller head pin drifts from signed commit &rarr; fails closed with <code>HEAD_SHA_MISMATCH</code>.</div>
+          </button>
+
+          <button class="scenario-card" data-scenario="missing_policy" type="button">
+            <div class="sc-top">
+              <span class="sc-num">03</span>
+              <span class="pill pill-fail">FAIL</span>
+            </div>
+            <div class="sc-title">Missing Policy Pin</div>
+            <div class="sc-desc">Omits caller SoD policy JSON &rarr; fails closed with <code>DUAL_PIN_REQUIRED</code>.</div>
+          </button>
+
+          <button class="scenario-card" data-scenario="conformance" type="button">
+            <div class="sc-top">
+              <span class="sc-num">04</span>
+              <span class="pill pill-violet">34 VECTORS</span>
+            </div>
+            <div class="sc-title">Conformance Suite</div>
+            <div class="sc-desc">Runs all 34 pinned QorHub conformance vectors through the Wasm engine.</div>
+          </button>
+        </div>
+
+        <div class="workbench-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title" id="verdict-title">Scenario Output</span>
+              <span id="verdict-badge" class="pill pill-violet">READY</span>
+            </div>
+            <p id="verdict-explanation" class="verdict-text">Select a scenario above to run a fail-closed check.</p>
+            <div class="verdict-meta">
+              <div class="meta-box">
+                <div class="meta-k">Code</div>
+                <div id="verdict-code" class="meta-v">-</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-k">Elapsed Time</div>
+                <div id="verdict-time" class="meta-v">-</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-k">Pinned Head SHA</div>
+                <div id="verdict-head" class="meta-v">-</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-k">Policy Pin Supplied</div>
+                <div id="verdict-policy" class="meta-v">-</div>
+              </div>
+            </div>
+            <div id="verdict-remediation" class="remediation-box">
+              Remediation guidance appears here after each check.
+            </div>
+            <div id="conformance-matrix" class="conformance-matrix" hidden></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Custom Bundle Inspector</span>
+              <button id="load-sample-btn" class="btn btn-secondary btn-sm" type="button">Load Sample Pins</button>
+            </div>
+            <form id="custom-form">
+              <div class="field">
+                <label for="custom-bundle">qor.bundle.v2 JSON</label>
+                <textarea id="custom-bundle" placeholder='{"schema":"qor.bundle.v2", ...}' required></textarea>
+              </div>
+              <div class="field">
+                <label for="custom-head">Caller Head SHA (40 hex)</label>
+                <input id="custom-head" type="text" placeholder="e.g. a1b2c3..." />
+              </div>
+              <div class="field">
+                <label for="custom-tree">Caller Tree SHA-256 (64 hex)</label>
+                <input id="custom-tree" type="text" placeholder="e.g. 9f8e7d..." />
+              </div>
+              <div class="field">
+                <label for="custom-policy">Caller SoD Policy JSON</label>
+                <textarea id="custom-policy" style="min-height: 54px;" placeholder='{"required_roles":[...]}'></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit" style="width: 100%;">Run Fail-Closed Check</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: REPO SCANNER -->
+    <section id="scanner" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-num">02 &middot; Sprites Connector GitHub Scanner</div>
+            <h2>Autonomous repository patrol with zero tokens on disk</h2>
+            <p class="section-desc">
+              Fetches repository metadata, commits, open PRs, and <code>.qorhub/receipts/*.qor.bundle.v2.json</code>
+              strictly through the Fly.io Sprites Connector gateway (<code>Authorization</code> header is never sent from this VM).
+            </p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="scanner-bar">
+            <div class="field" style="margin: 0;">
+              <label for="scan-repo">GitHub Repository (owner/repo)</label>
+              <input id="scan-repo" type="text" value="ConWan30/qorhub-demo-target" />
+            </div>
+            <div class="field" style="margin: 0;">
+              <label for="scan-ref">Branch / Ref (optional)</label>
+              <input id="scan-ref" type="text" placeholder="default branch" />
+            </div>
+            <button id="scan-btn" class="btn btn-primary" type="button">Scan Repository</button>
+            <button id="post-report-btn" class="btn btn-secondary" type="button">Post Report to #42</button>
+          </div>
+
+          <div class="scanner-grid">
+            <div>
+              <div class="panel-head" style="margin-top: 4px;">
+                <span class="panel-title">Discovered Handoff Receipts</span>
+                <span id="scan-summary-pill" class="pill pill-violet">Awaiting scan</span>
+              </div>
+              <div id="scan-results" class="receipt-list">
+                <p class="verdict-text">Click <strong>Scan Repository</strong> to pull receipts through the Sprites Connector gateway.</p>
+              </div>
+            </div>
+
+            <div>
+              <div class="panel-head" style="margin-top: 4px;">
+                <span class="panel-title">Outbound Gateway Trace</span>
+                <span class="pill pill-pass">Auth Header: False</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Method</th>
+                      <th>Gateway Path</th>
+                      <th>HTTP</th>
+                      <th>Auth Sent</th>
+                    </tr>
+                  </thead>
+                  <tbody id="gateway-trace-body">
+                    <tr><td colspan="4" class="mono-cell">No outbound gateway requests recorded yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: DURABLE LEDGER -->
+    <section id="ledger" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-num">03 &middot; Persistent Sprite Storage</div>
+            <h2>Durable SHA-256-chained JSONL ledger</h2>
+            <p class="section-desc">
+              Every scenario check, custom inspection, repository scan, and posted report is appended to
+              <code>sentry-ledger.jsonl</code> on the Sprite's persistent disk so state survives sleeps and restarts.
+            </p>
+          </div>
+          <button id="refresh-ledger-btn" class="btn btn-secondary btn-sm" type="button">Refresh Ledger</button>
+        </div>
+
+        <div class="ledger-stats">
+          <div class="stat-card">
+            <div class="stat-k">Total Entries</div>
+            <div id="stat-total" class="stat-v">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-k">Passed Checks</div>
+            <div id="stat-passed" class="stat-v is-pass">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-k">Failed Closed</div>
+            <div id="stat-failed" class="stat-v is-fail">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-k">Chain Head SHA-256</div>
+            <div id="stat-chain" class="stat-v is-mono">0000000000000000...</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Time (UTC)</th>
+                  <th>Kind</th>
+                  <th>Target / Label</th>
+                  <th>Status</th>
+                  <th>Code</th>
+                  <th>Entry Hash</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-body">
+                <tr><td colspan="7" class="mono-cell">Loading durable ledger...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>QorHub Receipt Sentry</strong> &middot; Built for Fly.io Hack-mas 2026 &middot; Pure Node.js 22 + Rust-to-Wasm ML-DSA-65 / Ed25519
+      </div>
+      <div>
+        <a href="https://github.com/ConWan30/qorhub" target="_blank" rel="noreferrer">QorHub Core</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://fly.io/hackmas/" target="_blank" rel="noreferrer">Fly.io Hack-mas</a>
+        &nbsp;&middot;&nbsp;
+        MIT OR Apache-2.0
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

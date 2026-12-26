@@ -1,0 +1,19 @@
+[Unit]
+Description=QorHub Receipt Sentry (Fly.io Sprites Zero-Secret Agent)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/qorhub-hackmas-sentry
+Environment=PORT=8080
+Environment=HOST=0.0.0.0
+Environment=LEDGER_PATH=/data/sentry-ledger.jsonl
+Environment=SPRITES_GATEWAY_BASE=http://sprite.internal
+EnvironmentFile=-/etc/qorhub-sentry.env
+ExecStart=/usr/bin/env node /opt/qorhub-hackmas-sentry/src/server.mjs
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
